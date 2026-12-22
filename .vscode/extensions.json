@@ -1,0 +1,11 @@
+{
+  "recommendations": [
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "stylelint.vscode-stylelint",
+    "usernamehw.errorlens",
+    "deque-systems.vscode-axe-linter",
+    "clinyong.vscode-css-modules",
+    "EditorConfig.EditorConfig"
+  ]
+}
