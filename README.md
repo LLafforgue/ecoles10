@@ -2,23 +2,88 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- [Node.js](https://nodejs.org/): 22.22.2+ (22.x) or 24.15.0+ (24.x).
+- npm: version 10 or later.
+- [Git](https://git-scm.com/).
+- [Visual Studio Code](https://code.visualstudio.com/) (recommended).
+
+Supported versions are defined in the `engines` field of `package.json`.
+
+Check your environment:
+
+```bash
+node -v
+npm -v
+git --version
+```
+
+### Installation
+
+After cloning the repository, run the following command from the project root:
+
+```bash
+npm ci
+```
+
+All project dependencies and development tools are installed automatically.
+
+### VS Code Setup
+
+Open the project:
+
+```bash
+code .
+```
+
+Install the recommended workspace extensions when prompted.
+
+Shared editor settings, formatting rules and extension recommendations are provided in the `.vscode/` directory.
+
+### Verify the Installation
+
+```bash
+npm run check
+```
+
+This command checks TypeScript, ESLint, Stylelint, Prettier and the production build.
+
+### Start Development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Next.js automatically handles TypeScript compilation, Sass compilation and Fast Refresh. No additional Sass watcher or Live Server is required.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Before Committing
+
+```bash
+npm run check
+```
+
+To automatically fix supported linting and formatting issues:
+
+```bash
+npm run lint:fix
+npm run lint:css:fix
+npm run format
+```
+
+Review the changes and run `npm run check` again.
+
+### Updating Dependencies
+
+After pulling changes that modify `package.json` or `package-lock.json`, run:
+
+```bash
+npm ci
+```
+
+Always commit `package-lock.json` alongside dependency changes.
 
 ## Learn More
 
