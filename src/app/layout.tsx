@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { AccessibilityProvider } from "@/providers/AccessibilityProvider";
 import "./globals.scss";
 
 const geistSans = Geist({
@@ -19,8 +20,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body>{children}</body>
+    <html lang="fr">
+      <body className={`${geistSans.variable} ${geistMono.variable}`}>
+        <AccessibilityProvider>{children}</AccessibilityProvider>
+      </body>
     </html>
   );
 }

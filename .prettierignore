@@ -5,3 +5,7 @@ build/
 coverage/
 package-lock.json
 next-env.d.ts
+storybook-static/
+playwright-report/
+test-results/
+.storybook/storybook.lock

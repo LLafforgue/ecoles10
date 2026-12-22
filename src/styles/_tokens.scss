@@ -1,0 +1,33 @@
+:root {
+  // Colors
+  --color-background: #fff;
+  --color-text: #222;
+  --color-primary: #2455a4;
+  --color-on-primary: #fff;
+  --color-secondary: #e4edf9;
+  --color-on-secondary: #173c78;
+  --color-focus: #a34a00;
+
+  // Typography
+  --font-family: var(--font-geist-sans, Arial), sans-serif;
+  --font-scale: 1;
+  --line-height: 1.5;
+  --letter-spacing: normal;
+  --word-spacing: normal;
+
+  // Spacing
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+
+  // Border radius
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+
+  // Accessibility
+  --target-size: 2.75rem;
+  --transition-duration: 150ms;
+}

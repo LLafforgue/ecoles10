@@ -1,0 +1,18 @@
+@use "sass:map";
+
+$breakpoints: (
+  sm: 36rem,
+  md: 48rem,
+  lg: 64rem,
+  xl: 80rem,
+);
+
+@mixin up($size) {
+  @if not map.has-key($breakpoints, $size) {
+    @error "Unknown breakpoint: #{$size}";
+  }
+
+  @media (min-width: map.get($breakpoints, $size)) {
+    @content;
+  }
+}

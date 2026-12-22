@@ -1,0 +1,29 @@
+html[data-contrast="high"] {
+  --color-background: #000;
+  --color-text: #fff;
+  --color-primary: #ff0;
+  --color-on-primary: #000;
+  --color-secondary: #fff;
+  --color-on-secondary: #000;
+  --color-focus: #ff0;
+}
+
+html[data-spacing="wide"] {
+  --letter-spacing: 0.12em;
+  --word-spacing: 0.16em;
+  --line-height: 1.8;
+}
+
+html[data-targets="large"] {
+  --target-size: 3.5rem;
+}
+
+html[data-motion="reduced"] {
+  --transition-duration: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-duration: 0ms;
+  }
+}
