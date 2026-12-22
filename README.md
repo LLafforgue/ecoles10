@@ -1,4 +1,6 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ecole10
+
+A Next.js project using TypeScript, Sass, CSS Modules and Radix UI.
 
 ## Getting Started
 
@@ -9,7 +11,7 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 - [Git](https://git-scm.com/).
 - [Visual Studio Code](https://code.visualstudio.com/) (recommended).
 
-Supported versions are defined in the `engines` field of `package.json`.
+Supported versions are defined in the `engines` field of `package.json` and enforced through `.npmrc`.
 
 Check your environment:
 
@@ -21,13 +23,22 @@ git --version
 
 ### Installation
 
-After cloning the repository, run the following command from the project root:
+After cloning the repository, open the project root.
+
+If you use nvm, you can install and select the recommended Node.js version defined in `.nvmrc`:
+
+```bash
+nvm install
+nvm use
+```
+
+Install all project dependencies:
 
 ```bash
 npm ci
 ```
 
-All project dependencies and development tools are installed automatically.
+All project dependencies and development tools are installed automatically. No global installation of Sass, TypeScript, ESLint, Prettier or Stylelint is required.
 
 ### VS Code Setup
 
@@ -49,6 +60,8 @@ npm run check
 
 This command checks TypeScript, ESLint, Stylelint, Prettier and the production build.
 
+An internet connection is currently required to download Google Fonts during compilation if they are not already cached.
+
 ### Start Development
 
 ```bash
@@ -59,7 +72,23 @@ Open [http://localhost:3000](http://localhost:3000).
 
 Next.js automatically handles TypeScript compilation, Sass compilation and Fast Refresh. No additional Sass watcher or Live Server is required.
 
-### Before Committing
+## Available Commands
+
+| Command                | Description                                |
+| ---------------------- | ------------------------------------------ |
+| `npm run dev`          | Start the development server               |
+| `npm run build`        | Create the production build                |
+| `npm run start`        | Start the production server after building |
+| `npm run lint`         | Check JavaScript and TypeScript            |
+| `npm run lint:fix`     | Fix supported ESLint issues                |
+| `npm run lint:css`     | Check CSS and SCSS                         |
+| `npm run lint:css:fix` | Fix supported Stylelint issues             |
+| `npm run format`       | Format project files                       |
+| `npm run format:check` | Check formatting                           |
+| `npm run typecheck`    | Generate and check TypeScript types        |
+| `npm run check`        | Run all checks and the production build    |
+
+## Before Committing
 
 ```bash
 npm run check
@@ -75,7 +104,7 @@ npm run format
 
 Review the changes and run `npm run check` again.
 
-### Updating Dependencies
+## Updating Dependencies
 
 After pulling changes that modify `package.json` or `package-lock.json`, run:
 
@@ -85,17 +114,15 @@ npm ci
 
 Always commit `package-lock.json` alongside dependency changes.
 
+Do not delete or regenerate the lockfile during a standard installation.
+
 ## Learn More
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Next.js Documentation](https://nextjs.org/docs)
+- [Learn Next.js](https://nextjs.org/learn)
+- [TypeScript](https://www.typescriptlang.org/docs/)
+- [Sass](https://sass-lang.com/documentation/)
+- [Radix UI](https://www.radix-ui.com/)
+- [ESLint](https://eslint.org/)
+- [Stylelint](https://stylelint.io/)
+- [Prettier](https://prettier.io/)
