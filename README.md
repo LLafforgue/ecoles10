@@ -59,7 +59,7 @@ A Next.js project using TypeScript, Sass, CSS Modules, clsx and Radix UI, with S
 ### Prerequisites
 
 - [Node.js](https://nodejs.org/): 22.22.2+ (22.x) or 24.15.0+ (24.x).
-- npm: version 10 or later.
+- npm: version 11.18.0 or later.
 - [Git](https://git-scm.com/).
 - [Visual Studio Code](https://code.visualstudio.com/) (recommended).
 
@@ -147,8 +147,12 @@ nvm use
 Install all project dependencies:
 
 ```bash
-npm ci --strict-peer-deps
+npm ci
 ```
+
+Required dependency installation scripts are pre-approved through the
+`allowScripts` field in `package.json`. No manual approval is required
+when using a compatible npm version.
 
 Install the Chromium browser required for browser-based component testing:
 
@@ -440,7 +444,7 @@ When modifying UI components, also verify their relevant stories, accessibility 
 After pulling changes that modify `package.json` or `package-lock.json`, run:
 
 ```bash
-npm ci --strict-peer-deps
+npm ci
 ```
 
 If the Playwright version has changed, update its browser binaries:
