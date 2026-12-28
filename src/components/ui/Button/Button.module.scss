@@ -20,6 +20,11 @@
   cursor: pointer;
   transition: transform 100ms ease-out;
 
+  > svg {
+    display: block;
+    flex-shrink: 0;
+  }
+
   &:active:not(:disabled) {
     transform: translateY(1px);
   }

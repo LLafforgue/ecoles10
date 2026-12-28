@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, fn } from "storybook/test";
 import { Button } from "./Button";
+import { Fragment } from "react";
 
 const meta = {
   title: "UI/Button",
@@ -38,27 +39,71 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const AllVariants: Story = {
-  render: (args) => (
-    <div style={{ display: "grid", gap: "16px" }}>
-      {(["primary", "secondary"] as const).map((variant) => (
-        <div
-          key={variant}
-          style={{
-            display: "flex",
-            alignItems: "center",
-            flexWrap: "wrap",
-            gap: "16px",
-          }}
-        >
-          {(["sm", "md", "lg"] as const).map((size) => (
-            <Button {...args} key={size} variant={variant} size={size} gradient={true}>
-              {variant} {size}
-            </Button>
-          ))}
-        </div>
-      ))}
-    </div>
-  ),
+  render: (args) => {
+    const sizes = ["sm", "md", "lg"] as const;
+
+    const variants = [
+      { label: "Primary", variant: "primary", gradient: false },
+      { label: "Secondary", variant: "secondary", gradient: false },
+      { label: "Gradient", variant: "primary", gradient: true },
+    ] as const;
+
+    return (
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "auto repeat(3, minmax(160px, 1fr))",
+          alignItems: "center",
+          gap: "16px",
+          padding: "24px",
+        }}
+      >
+        <span />
+
+        {sizes.map((size) => (
+          <strong
+            key={size}
+            style={{
+              textAlign: "center",
+              textTransform: "uppercase",
+            }}
+          >
+            {size}
+          </strong>
+        ))}
+
+        {variants.map(({ label, variant, gradient }) => (
+          <Fragment key={label}>
+            <strong>{label}</strong>
+
+            {sizes.map((size) => (
+              <div
+                key={size}
+                style={{
+                  display: "grid",
+                  placeItems: "center",
+                  minHeight: "100px",
+                  padding: "16px",
+                  border: "1px dashed var(--color-text)",
+                  borderRadius: "var(--radius-md)",
+                }}
+              >
+                <Button
+                  {...args}
+                  variant={variant}
+                  size={size}
+                  gradient={gradient}
+                  fullWidth={false}
+                >
+                  {args.children}
+                </Button>
+              </div>
+            ))}
+          </Fragment>
+        ))}
+      </div>
+    );
+  },
 };
 
 export const DisabledVariants: Story = {
@@ -140,20 +185,48 @@ export const LongUnbreakableLabel: Story = {
   ),
 };
 
+function ArrowRightIcon() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="1em"
+      height="1em"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M5 12h14" />
+      <path d="m12 5 7 7-7 7" />
+    </svg>
+  );
+}
+
 export const WithIcon: Story = {
   args: {
     children: (
       <>
-        Continuer
-        <span aria-hidden="true">→</span>
+        <span>Continuer</span>
+        <ArrowRightIcon />
       </>
     ),
+  },
+  play: async ({ canvas }) => {
+    const button = canvas.getByRole("button", {
+      name: "Continuer",
+    });
+
+    await expect(button).toHaveAccessibleName("Continuer");
   },
 };
 
 export const IconOnly: Story = {
   args: {
-    children: <span aria-hidden="true">→</span>,
+    children: <ArrowRightIcon />,
     "aria-label": "Continuer",
   },
   play: async ({ canvas }) => {
@@ -164,6 +237,8 @@ export const IconOnly: Story = {
     await expect(button).toHaveAccessibleName("Continuer");
   },
 };
+
+// Tests
 
 export const ClickTest: Story = {
   play: async ({ canvas, userEvent, args }) => {
