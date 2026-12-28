@@ -71,6 +71,12 @@ export const LongLabel: Story = {
   },
 };
 
+export const Danger: Story = {
+  args: {
+    variant: "danger",
+  },
+};
+
 export const ClickTest: Story = {
   play: async ({ canvas, userEvent, args }) => {
     const button = canvas.getByRole("button", {

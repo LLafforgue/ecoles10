@@ -1,12 +1,53 @@
 :root {
-  // Colors
-  --color-background: #fff;
-  --color-text: #222;
-  --color-primary: #2455a4;
-  --color-on-primary: #fff;
-  --color-secondary: #e4edf9;
-  --color-on-secondary: #173c78;
-  --color-focus: #a34a00;
+  // ===== Colors ========
+
+  // Brand palette
+  --color-teal-100: #eaf2f2;
+  --color-teal-200: #b5cdce;
+  --color-teal-400: #52888a;
+  --color-teal-500: #296163;
+  --color-teal-600: #204c4e;
+  --color-teal-700: #163638;
+
+  // Neutral palette
+  --color-white: #fff;
+  --color-neutral-100: #e0e0e0;
+  --color-neutral-300: #afafaf;
+  --color-neutral-500: #525252;
+  --color-neutral-600: #3d3d3d;
+  --color-neutral-700: #262626;
+  --color-neutral-900: #171717;
+  --color-black: #000;
+
+  // Primary
+  --color-primary: var(--color-teal-500);
+  --color-primary-light: var(--color-teal-200);
+  --color-primary-dark: var(--color-teal-600);
+  --color-primary-hover: var(--color-teal-600);
+  --color-on-primary: var(--color-white);
+
+  // Secondary
+  --color-secondary: var(--color-teal-100);
+  --color-on-secondary: var(--color-teal-700);
+
+  // Backgrounds and surfaces
+  --color-background: var(--color-white);
+  --color-surface: var(--color-neutral-100);
+  --color-surface-dark: var(--color-neutral-900);
+  --color-on-surface-dark: var(--color-white);
+
+  // Typography
+  --color-heading: var(--color-neutral-900);
+  --color-text: var(--color-neutral-700);
+  --color-text-secondary: var(--color-neutral-600);
+  --color-text-muted: var(--color-neutral-500);
+
+  // Borders and accessibility
+  --color-border: var(--color-neutral-100);
+  --color-border-interactive: var(--color-neutral-500);
+  --color-focus: var(--color-teal-500);
+
+  // ==============================
 
   // Typography
   --font-family: var(--font-geist-sans, Arial), sans-serif;
@@ -15,12 +56,33 @@
   --letter-spacing: normal;
   --word-spacing: normal;
 
+  // Font sizes
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 2rem;
+  --font-size-4xl: 2.5rem;
+  --font-size-5xl: 3rem;
+
+  // Font weights
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
   // Spacing
   --space-xs: 0.25rem;
   --space-sm: 0.5rem;
   --space-md: 1rem;
   --space-lg: 1.5rem;
   --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  --space-4xl: 6rem;
+  --space-5xl: 8rem;
 
   // Border radius
   --radius-sm: 0.25rem;
@@ -30,4 +92,5 @@
   // Accessibility
   --target-size: 2.75rem;
   --transition-duration: 150ms;
+  --scroll-behavior: smooth;
 }

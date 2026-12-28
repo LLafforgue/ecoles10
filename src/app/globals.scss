@@ -5,12 +5,26 @@
 *::before,
 *::after {
   box-sizing: border-box;
+
+  // margin: 0;
+  // padding: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+svg {
+  max-width: 100%;
 }
 
 html {
   min-height: 100%;
   font-size: calc(100% * var(--font-scale));
   color-scheme: light;
+  scroll-behavior: var(--scroll-behavior);
 }
 
 html[data-contrast="high"] {
@@ -42,4 +56,9 @@ a {
 :focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 4px;
+}
+
+::selection {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
 }

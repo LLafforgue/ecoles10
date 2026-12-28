@@ -42,6 +42,12 @@
   border-color: var(--color-text);
 }
 
+.danger {
+  color: var(--color-text);
+  background-color: red;
+  border-color: red;
+}
+
 // Sizes
 
 .sm {

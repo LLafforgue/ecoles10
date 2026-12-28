@@ -3,7 +3,7 @@ import clsx from "clsx";
 import styles from "./Button.module.scss";
 
 export type ButtonProps = ComponentPropsWithoutRef<"button"> & {
-  variant?: "primary" | "secondary" | "outline";
+  variant?: "primary" | "secondary" | "outline" | "danger";
   size?: "sm" | "md" | "lg";
   fullWidth?: boolean;
 };
