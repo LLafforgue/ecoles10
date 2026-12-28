@@ -15,12 +15,13 @@ const meta = {
     size: "md",
     disabled: false,
     fullWidth: false,
+    gradient: false,
     onClick: fn(),
   },
   argTypes: {
     variant: {
       control: "select",
-      options: ["primary", "secondary", "outline"],
+      options: ["primary", "secondary"],
     },
     size: {
       control: "radio",
@@ -36,14 +37,58 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
+export const AllVariants: Story = {
+  render: (args) => (
+    <div style={{ display: "grid", gap: "16px" }}>
+      {(["primary", "secondary"] as const).map((variant) => (
+        <div
+          key={variant}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: "16px",
+          }}
+        >
+          {(["sm", "md", "lg"] as const).map((size) => (
+            <Button {...args} key={size} variant={variant} size={size} gradient={true}>
+              {variant} {size}
+            </Button>
+          ))}
+        </div>
+      ))}
+    </div>
+  ),
+};
+
+export const DisabledVariants: Story = {
+  render: (args) => (
+    <div
+      style={{
+        display: "flex",
+        flexWrap: "wrap",
+        gap: "16px",
+      }}
+    >
+      <Button {...args} variant="primary" disabled>
+        Primary
+      </Button>
+
+      <Button {...args} variant="secondary" disabled>
+        Secondary
+      </Button>
+
+      <Button {...args} variant="primary" gradient disabled>
+        Gradient
+      </Button>
+    </div>
+  ),
+};
+
 export const Primary: Story = {};
 
 export const Secondary: Story = {
   args: { variant: "secondary" },
-};
-
-export const Outline: Story = {
-  args: { variant: "outline" },
 };
 
 export const Small: Story = {
@@ -65,15 +110,58 @@ export const FullWidth: Story = {
   args: { fullWidth: true },
 };
 
-export const LongLabel: Story = {
+export const NarrowContainer: Story = {
   args: {
-    children: "Découvrir les activités et les services de notre association",
+    fullWidth: true,
+    children: "Découvrir toutes les activités de notre association",
+  },
+  render: (args) => (
+    <div style={{ width: "160px", maxWidth: "100%" }}>
+      <Button {...args} />
+    </div>
+  ),
+};
+
+export const Gradient: Story = {
+  args: {
+    gradient: true,
   },
 };
 
-export const Danger: Story = {
+export const LongUnbreakableLabel: Story = {
   args: {
-    variant: "danger",
+    fullWidth: true,
+    children: "Anticonstitutionnellement",
+  },
+  render: (args) => (
+    <div style={{ width: "140px", maxWidth: "100%" }}>
+      <Button {...args} />
+    </div>
+  ),
+};
+
+export const WithIcon: Story = {
+  args: {
+    children: (
+      <>
+        Continuer
+        <span aria-hidden="true">→</span>
+      </>
+    ),
+  },
+};
+
+export const IconOnly: Story = {
+  args: {
+    children: <span aria-hidden="true">→</span>,
+    "aria-label": "Continuer",
+  },
+  play: async ({ canvas }) => {
+    const button = canvas.getByRole("button", {
+      name: "Continuer",
+    });
+
+    await expect(button).toHaveAccessibleName("Continuer");
   },
 };
 
@@ -101,5 +189,273 @@ export const DisabledTest: Story = {
     await expect(button).toBeDisabled();
     await userEvent.click(button);
     await expect(args.onClick).not.toHaveBeenCalled();
+  },
+};
+
+// Keyboard navigation
+
+export const KeyboardFocusTest: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const button = canvas.getByRole("button", {
+      name: "Nous contacter",
+    });
+
+    await userEvent.tab();
+
+    await expect(button).toHaveFocus();
+    await expect(button.matches(":focus-visible")).toBe(true);
+  },
+};
+
+export const KeyboardEnterTest: Story = {
+  args: {
+    onClick: fn(),
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    const button = canvas.getByRole("button", {
+      name: "Nous contacter",
+    });
+
+    await userEvent.tab();
+    await expect(button).toHaveFocus();
+
+    await userEvent.keyboard("{Enter}");
+
+    await expect(args.onClick).toHaveBeenCalledTimes(1);
+  },
+};
+
+export const KeyboardSpaceTest: Story = {
+  args: {
+    onClick: fn(),
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    const button = canvas.getByRole("button", {
+      name: "Nous contacter",
+    });
+
+    await userEvent.tab();
+    await expect(button).toHaveFocus();
+
+    await userEvent.keyboard(" ");
+
+    await expect(args.onClick).toHaveBeenCalledTimes(1);
+  },
+};
+
+export const DisabledKeyboardTest: Story = {
+  args: {
+    onClick: fn(),
+  },
+  render: (args) => (
+    <div style={{ display: "flex", gap: "16px" }}>
+      <Button>Premier</Button>
+
+      <Button {...args} disabled>
+        Désactivé
+      </Button>
+
+      <Button>Dernier</Button>
+    </div>
+  ),
+  play: async ({ canvas, userEvent, args }) => {
+    const first = canvas.getByRole("button", {
+      name: "Premier",
+    });
+
+    const disabled = canvas.getByRole("button", {
+      name: "Désactivé",
+    });
+
+    const last = canvas.getByRole("button", {
+      name: "Dernier",
+    });
+
+    await expect(disabled).toBeDisabled();
+
+    await userEvent.tab();
+    await expect(first).toHaveFocus();
+
+    await userEvent.tab();
+    await expect(last).toHaveFocus();
+
+    await expect(disabled).not.toHaveFocus();
+    await expect(args.onClick).not.toHaveBeenCalled();
+  },
+};
+
+// Native HTML behavior test
+
+export const DefaultTypeTest: Story = {
+  play: async ({ canvas }) => {
+    const button = canvas.getByRole("button");
+
+    await expect(button).toHaveAttribute("type", "button");
+  },
+};
+
+export const NoAccidentalSubmitTest: Story = {
+  args: {
+    onClick: fn(),
+  },
+  render: (args) => (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        args.onClick?.(event as never);
+      }}
+    >
+      <Button>Ouvrir les options</Button>
+    </form>
+  ),
+  play: async ({ canvas, userEvent, args }) => {
+    const button = canvas.getByRole("button", {
+      name: "Ouvrir les options",
+    });
+
+    await userEvent.click(button);
+
+    await expect(args.onClick).not.toHaveBeenCalled();
+  },
+};
+
+const onSubmit = fn();
+
+export const FormBehaviorTest: Story = {
+  render: () => (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        onSubmit();
+      }}
+      style={{ display: "flex", gap: "16px" }}
+    >
+      <Button variant="secondary">Annuler</Button>
+
+      <Button type="submit">Enregistrer</Button>
+    </form>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    onSubmit.mockClear();
+
+    const cancel = canvas.getByRole("button", {
+      name: "Annuler",
+    });
+
+    const submit = canvas.getByRole("button", {
+      name: "Enregistrer",
+    });
+
+    await userEvent.click(cancel);
+    await expect(onSubmit).not.toHaveBeenCalled();
+
+    await userEvent.click(submit);
+    await expect(onSubmit).toHaveBeenCalledTimes(1);
+  },
+};
+
+export const NativePropsTest: Story = {
+  args: {
+    id: "contact-button",
+    name: "contact",
+    value: "open",
+    title: "Contacter notre association",
+    "aria-label": "Contacter notre association",
+    className: "custom-button",
+  },
+  play: async ({ canvas }) => {
+    const button = canvas.getByRole("button", {
+      name: "Contacter notre association",
+    });
+
+    await expect(button).toHaveAttribute("id", "contact-button");
+    await expect(button).toHaveAttribute("name", "contact");
+    await expect(button).toHaveAttribute("value", "open");
+
+    await expect(button).toHaveAttribute("title", "Contacter notre association");
+
+    await expect(button).toHaveClass("custom-button");
+
+    await expect(button).toHaveAccessibleName("Contacter notre association");
+  },
+};
+
+// Responsive/Size test
+
+export const MinimumTargetSizeTest: Story = {
+  args: {
+    size: "sm",
+    children: "OK",
+  },
+  play: async ({ canvas }) => {
+    const button = canvas.getByRole("button");
+
+    const { width, height } = button.getBoundingClientRect();
+
+    await expect(width).toBeGreaterThanOrEqual(44);
+    await expect(height).toBeGreaterThanOrEqual(44);
+  },
+};
+
+export const FullWidthTest: Story = {
+  args: {
+    fullWidth: true,
+  },
+  render: (args) => (
+    <div style={{ width: "300px" }}>
+      <Button {...args} />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const button = canvas.getByRole("button");
+    const parent = button.parentElement!;
+
+    const buttonWidth = button.getBoundingClientRect().width;
+    const parentWidth = parent.getBoundingClientRect().width;
+
+    await expect(buttonWidth).toBeCloseTo(parentWidth, 0);
+  },
+};
+
+export const OverflowTest: Story = {
+  args: {
+    fullWidth: true,
+    children: "Découvrir toutes les activités de notre association",
+  },
+  render: (args) => (
+    <div style={{ width: "140px" }}>
+      <Button {...args} />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const button = canvas.getByRole("button");
+    const parent = button.parentElement!;
+
+    await expect(button.getBoundingClientRect().width).toBeLessThanOrEqual(
+      parent.getBoundingClientRect().width,
+    );
+
+    await expect(button.scrollWidth).toBeLessThanOrEqual(button.clientWidth);
+
+    await expect(button.scrollHeight).toBeLessThanOrEqual(button.clientHeight);
+  },
+};
+
+// Focus ring test
+
+export const FocusRingTest: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const button = canvas.getByRole("button");
+
+    await userEvent.tab();
+    await expect(button).toHaveFocus();
+
+    const styles = window.getComputedStyle(button);
+
+    await expect(styles.outlineStyle).toBe("solid");
+
+    await expect(parseFloat(styles.outlineWidth)).toBeGreaterThanOrEqual(2);
+
+    await expect(parseFloat(styles.outlineOffset)).toBeGreaterThanOrEqual(0);
   },
 };

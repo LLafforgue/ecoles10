@@ -26,4 +26,12 @@ html[data-motion="reduced"] {
   :root {
     --transition-duration: 0ms;
   }
+
+  .button {
+    transition: none;
+
+    &:active:not(:disabled) {
+      transform: none;
+    }
+  }
 }

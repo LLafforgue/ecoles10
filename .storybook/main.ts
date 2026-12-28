@@ -1,7 +1,8 @@
 import { defineMain } from "@storybook/nextjs-vite/node";
+import type { UserConfig } from "vite";
 
 export default defineMain({
-  stories: ["../src/**/*.mdx", "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
+  stories: ["../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
   addons: [
     "@chromatic-com/storybook",
     "@storybook/addon-vitest",
@@ -31,6 +32,6 @@ export default defineMain({
           },
         },
       },
-    });
+    } satisfies UserConfig);
   },
 });

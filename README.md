@@ -24,6 +24,12 @@ A Next.js project using TypeScript, Sass, CSS Modules, clsx and Radix UI, with S
   - [Coding Conventions](#coding-conventions)
 - [Design System](#design-system)
   - [Design Tokens](#design-tokens)
+- [Testing](#testing)
+  - [Test Configuration](#test-configuration)
+  - [Running Tests](#running-tests)
+  - [Interaction Tests](#interaction-tests)
+  - [Test Coverage](#test-coverage)
+  - [Playwright Troubleshooting](#playwright-troubleshooting)
 - [Accessibility](#accessibility)
   - [Accessibility Testing](#accessibility-testing)
 - [Available Commands](#available-commands)
@@ -46,7 +52,8 @@ A Next.js project using TypeScript, Sass, CSS Modules, clsx and Radix UI, with S
 | Storybook    | Isolated component development and documentation |
 | Vite         | Storybook development and build tooling          |
 | axe-core     | Automated accessibility checks                   |
-| Vitest       | Automated testing                                |
+| Vitest       | Automated component testing                      |
+| Coverage V8  | JavaScript and TypeScript code coverage          |
 | Playwright   | Browser-based testing                            |
 | ESLint       | JavaScript and TypeScript linting                |
 | Stylelint    | CSS and SCSS linting                             |
@@ -164,6 +171,14 @@ All project dependencies and development tools are installed locally. No global 
 
 Playwright browser binaries are installed separately from npm dependencies.
 
+On Linux, if required system libraries are missing, install them together with Chromium:
+
+```bash
+npx playwright install --with-deps chromium
+```
+
+Installing system libraries may require administrator privileges. On shared workstations, contact the administrator if necessary. See [Playwright Troubleshooting](#playwright-troubleshooting) if the browser fails to launch.
+
 [↑ Back to table of contents](#table-of-contents)
 
 ### VS Code Setup
@@ -183,11 +198,14 @@ Shared editor settings, formatting rules and extension recommendations are provi
 ```bash
 npm run check
 npm run build-storybook
+npm run test:storybook
 ```
 
 The first command checks TypeScript, ESLint, Stylelint, Prettier and the Next.js production build.
 
 The second command verifies that Storybook can be built successfully.
+
+The third command runs the Storybook component and configured accessibility tests in Chromium.
 
 An internet connection is currently required to download Google Fonts during Next.js compilation if they are not already cached.
 
@@ -223,6 +241,7 @@ It supports:
 - Responsive previews.
 - Automated accessibility checks.
 - Interaction tests.
+- Batch component testing and code coverage through the Vitest addon.
 - Automatically generated component documentation.
 
 ### Run Both Development Servers
@@ -271,6 +290,7 @@ Press `Ctrl + C` to stop both servers.
 ├── package.json
 ├── package-lock.json
 ├── tsconfig.json
+├── vitest.config.mts       # Storybook browser test configuration
 └── README.md
 ```
 
@@ -305,8 +325,10 @@ Storybook stories import actual application components. Components must not depe
 4. Create Storybook stories for relevant variants and states.
 5. Verify responsive behavior and accessibility.
 6. Add interaction tests where appropriate.
-7. Integrate the component into the Next.js application.
-8. Verify its behavior in the actual application.
+7. Run the Storybook component and accessibility tests.
+8. Review code coverage when useful.
+9. Integrate the component into the Next.js application.
+10. Verify its behavior in the actual application.
 
 ### Coding Conventions
 
@@ -356,13 +378,93 @@ The current design tokens are provisional and will be refined according to the f
 
 [↑ Back to table of contents](#table-of-contents)
 
+## Testing
+
+### Test Configuration
+
+The Storybook Vitest addon runs stories as component tests in a real Chromium browser through Playwright. Stories are checked for rendering errors, and their `play` functions are executed when defined.
+
+| File                     | Purpose                                                                               |
+| ------------------------ | ------------------------------------------------------------------------------------- |
+| `vitest.config.mts`      | Defines the `storybook` test project, Storybook plugin and headless Chromium provider |
+| `.storybook/main.ts`     | Registers Storybook addons and discovers stories                                      |
+| `.storybook/preview.tsx` | Provides shared styles, decorators and accessibility settings                         |
+| `*.stories.tsx`          | Defines component scenarios and interaction assertions                                |
+
+The `.mts` extension explicitly identifies the Vitest configuration as an ES module. Storybook 11 applies project annotations through its Vitest integration; no separate `vitest.setup.ts` is needed solely for registering these annotations.
+
+### Running Tests
+
+Run the Storybook test project from the repository root:
+
+```bash
+npm run test:storybook
+```
+
+A running Storybook server is not required for this command.
+
+Alternatively, start Storybook, open the testing panel, enable the desired test types (including Accessibility), and select **Run All Tests**. Use the Interactions and Accessibility panels to investigate individual stories.
+
+To rerun affected tests while developing:
+
+```bash
+npx vitest --project=storybook
+```
+
+### Interaction Tests
+
+Use story `play` functions and the utilities from `storybook/test` to verify observable component behavior. Prefer queries based on accessible roles and names.
+
+For interactive components, cover relevant mouse and keyboard interactions, focus behavior, disabled states, native HTML behavior, responsive constraints and accessible names. Keep assertions focused on the public behavior of the component.
+
+### Test Coverage
+
+Generate a coverage report using the installed V8 coverage provider:
+
+```bash
+npm run test:storybook -- --coverage
+```
+
+Coverage can also be enabled in the Storybook testing panel before running all stories. The detailed UI report is available at [http://localhost:6006/coverage/index.html](http://localhost:6006/coverage/index.html) after generation.
+
+Coverage reports are generated in `coverage/` by default and are excluded from Git. Review statements, branches, functions and lines to identify missing scenarios. Coverage measures code execution, not assertion quality, CSS correctness or accessibility compliance. No minimum coverage threshold is assumed here.
+
+Storybook UI coverage is based on stories and is not calculated in watch mode.
+
+### Playwright Troubleshooting
+
+If Vitest reports `browserType.launch: Executable doesn't exist`, verify the installed packages and browser cache:
+
+```bash
+npm ls playwright playwright-core @vitest/browser-playwright
+npx playwright install --list
+npx playwright install chromium --dry-run
+```
+
+Use the same environment and `PLAYWRIGHT_BROWSERS_PATH` for installation and test execution. Each Playwright version requires matching browser binaries.
+
+If Chromium Headless Shell is listed but its executable is missing, force a targeted reinstall:
+
+```bash
+npx playwright install chromium --only-shell --force
+npm run test:storybook
+```
+
+This repairs the browser installation without changing npm dependencies. On Linux Mint, Playwright may report that it is using an Ubuntu fallback build; this warning alone does not establish a launch failure.
+
+[↑ Back to table of contents](#table-of-contents)
+
 ## Accessibility
 
 ### Accessibility Testing
 
 Storybook includes automated accessibility checks powered by axe-core.
 
-Accessibility violations are configured to fail applicable Storybook accessibility tests.
+Accessibility violations are configured to fail applicable Storybook accessibility tests through `parameters.a11y.test: "error"` in `.storybook/preview.tsx`.
+
+Run these checks with `npm run test:storybook` or enable Accessibility in the Storybook testing panel and run all tests. For an individual story, inspect the Accessibility panel and review both violations and incomplete checks.
+
+Manually verify keyboard navigation, visible focus, contrast (including gradients and interactive states), reduced-motion preferences and screen reader behavior where relevant.
 
 A provisional accessibility panel is available in Storybook under:
 
@@ -380,22 +482,25 @@ All components must remain accessible with their default settings.
 
 ## Available Commands
 
-| Command                   | Description                                                  |
-| ------------------------- | ------------------------------------------------------------ |
-| `npm run dev`             | Start the Next.js development server                         |
-| `npm run storybook`       | Start the Storybook development server                       |
-| `npm run dev:all`         | Start Next.js and Storybook simultaneously                   |
-| `npm run build`           | Create the Next.js production build                          |
-| `npm run start`           | Start the Next.js production server after building           |
-| `npm run build-storybook` | Create the static Storybook build                            |
-| `npm run lint`            | Check JavaScript and TypeScript                              |
-| `npm run lint:fix`        | Fix supported ESLint issues                                  |
-| `npm run lint:css`        | Check CSS and SCSS                                           |
-| `npm run lint:css:fix`    | Fix supported Stylelint issues                               |
-| `npm run format`          | Format project files                                         |
-| `npm run format:check`    | Check formatting                                             |
-| `npm run typecheck`       | Generate and check TypeScript types                          |
-| `npm run check`           | Run all code quality checks and the Next.js production build |
+| Command                                | Description                                                  |
+| -------------------------------------- | ------------------------------------------------------------ |
+| `npm run dev`                          | Start the Next.js development server                         |
+| `npm run storybook`                    | Start the Storybook development server                       |
+| `npm run dev:all`                      | Start Next.js and Storybook simultaneously                   |
+| `npm run build`                        | Create the Next.js production build                          |
+| `npm run start`                        | Start the Next.js production server after building           |
+| `npm run build-storybook`              | Create the static Storybook build                            |
+| `npm run test:storybook`               | Run Storybook component and configured accessibility tests   |
+| `npm run test:storybook -- --coverage` | Run Storybook tests and generate coverage                    |
+| `npx vitest --project=storybook`       | Run Storybook tests in watch mode                            |
+| `npm run lint`                         | Check JavaScript and TypeScript                              |
+| `npm run lint:fix`                     | Fix supported ESLint issues                                  |
+| `npm run lint:css`                     | Check CSS and SCSS                                           |
+| `npm run lint:css:fix`                 | Fix supported Stylelint issues                               |
+| `npm run format`                       | Format project files                                         |
+| `npm run format:check`                 | Check formatting                                             |
+| `npm run typecheck`                    | Generate and check TypeScript types                          |
+| `npm run check`                        | Run all code quality checks and the Next.js production build |
 
 ## Build Outputs
 
@@ -423,6 +528,7 @@ Run the following checks:
 ```bash
 npm run check
 npm run build-storybook
+npm run test:storybook
 ```
 
 To automatically fix supported linting and formatting issues:
@@ -433,7 +539,7 @@ npm run lint:css:fix
 npm run format
 ```
 
-Review the changes and run both verification commands again.
+Review the changes and run the verification commands again.
 
 When modifying UI components, also verify their relevant stories, accessibility checks and interaction tests.
 
@@ -452,6 +558,8 @@ If the Playwright version has changed, update its browser binaries:
 ```bash
 npx playwright install chromium
 ```
+
+Keep `vitest`, `@vitest/browser-playwright` and `@vitest/coverage-v8` on compatible versions, and verify that the Storybook addons remain compatible with the installed Storybook version.
 
 Always commit `package-lock.json` alongside dependency changes.
 
@@ -474,7 +582,11 @@ Although ESLint 9 has reached end of support, upgrading to a newer major version
 - [Sass](https://sass-lang.com/documentation/)
 - [Radix UI](https://www.radix-ui.com/)
 - [Storybook](https://storybook.js.org/docs)
+- [Storybook Vitest addon](https://storybook.js.org/docs/writing-tests/integrations/vitest-addon)
+- [Storybook accessibility testing](https://storybook.js.org/docs/writing-tests/accessibility-testing/)
+- [Storybook test coverage](https://storybook.js.org/docs/writing-tests/test-coverage)
 - [Vitest](https://vitest.dev/)
+- [Playwright browser installation](https://playwright.dev/docs/browsers)
 - [Playwright](https://playwright.dev/docs/intro)
 - [ESLint](https://eslint.org/)
 - [Stylelint](https://stylelint.io/)

@@ -23,12 +23,15 @@
   --color-primary: var(--color-teal-500);
   --color-primary-light: var(--color-teal-200);
   --color-primary-dark: var(--color-teal-600);
-  --color-primary-hover: var(--color-teal-600);
   --color-on-primary: var(--color-white);
+  --color-primary-hover: var(--color-teal-600);
+  --color-primary-active: var(--color-teal-700);
 
   // Secondary
-  --color-secondary: var(--color-teal-100);
-  --color-on-secondary: var(--color-teal-700);
+  --color-secondary: var(--color-white);
+  --color-on-secondary: var(--color-teal-600);
+  --color-secondary-hover: var(--color-teal-100);
+  --color-secondary-active: var(--color-teal-200);
 
   // Backgrounds and surfaces
   --color-background: var(--color-white);
@@ -43,9 +46,9 @@
   --color-text-muted: var(--color-neutral-500);
 
   // Borders and accessibility
-  --color-border: var(--color-neutral-100);
-  --color-border-interactive: var(--color-neutral-500);
-  --color-focus: var(--color-teal-500);
+  --color-border: var(--color-primary);
+  --color-border-interactive: var(--color-teal-700);
+  --color-focus: var(--color-primary);
 
   // ==============================
 
@@ -88,6 +91,7 @@
   --radius-sm: 0.25rem;
   --radius-md: 0.5rem;
   --radius-lg: 1rem;
+  --radius-xl: 2rem;
 
   // Accessibility
   --target-size: 2.75rem;
