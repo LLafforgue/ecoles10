@@ -72,7 +72,7 @@ export function AccessibilityPanel() {
         </label>
       </p>
 
-      <Button variant="outline" onClick={resetPreferences}>
+      <Button variant="secondary" onClick={resetPreferences}>
         Réinitialiser
       </Button>
     </fieldset>

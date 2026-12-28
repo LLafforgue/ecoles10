@@ -7,12 +7,22 @@ $breakpoints: (
   xl: 80rem,
 );
 
-@mixin up($size) {
+@function get($size) {
   @if not map.has-key($breakpoints, $size) {
     @error "Unknown breakpoint: #{$size}";
   }
 
-  @media (min-width: map.get($breakpoints, $size)) {
+  @return map.get($breakpoints, $size);
+}
+
+@mixin up($size) {
+  @media (width >= get($size)) {
+    @content;
+  }
+}
+
+@mixin down($size) {
+  @media (width < get($size)) {
     @content;
   }
 }

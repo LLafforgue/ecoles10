@@ -28,7 +28,6 @@ export const Playground: Story = {
 
       <Button>Nous contacter</Button>
       <Button variant="secondary">En savoir plus</Button>
-      <Button variant="outline">Découvrir</Button>
     </>
   ),
 };

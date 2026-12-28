@@ -18,6 +18,7 @@ const eslintConfig = defineConfig([
     "coverage/**",
     "playwright-report/**",
     "test-results/**",
+    ".pixi/**",
   ]),
   ...storybook.configs["flat/recommended"],
 ]);

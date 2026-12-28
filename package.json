@@ -16,7 +16,14 @@
     "typecheck": "next typegen && tsc --noEmit",
     "check": "npm run typecheck && npm run lint && npm run lint:css && npm run format:check && npm run build",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "test": "vitest run",
+    "test:storybook": "vitest run --project=storybook",
+    "test:storybook:watch": "vitest --project=storybook"
+  },
+  "allowScripts": {
+    "@parcel/watcher@2.6.0": true,
+    "esbuild@0.28.2": true
   },
   "dependencies": {
     "clsx": "^2.1.1",
@@ -54,6 +61,6 @@
   },
   "engines": {
     "node": "^22.22.2 || ^24.15.0",
-    "npm": ">=10"
+    "npm": ">=11.18.0"
   }
 }
