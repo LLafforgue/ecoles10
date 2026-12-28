@@ -41,25 +41,25 @@ Un projet Next.js utilisant TypeScript, Sass, CSS Modules, clsx et Radix UI, ave
 
 ## Stack technique
 
-| Technologie | Rôle |
-| --- | --- |
-| Next.js | Framework React et architecture de l'application |
-| TypeScript | Typage statique |
-| Sass | Prétraitement CSS |
-| CSS Modules | Styles propres à chaque composant |
-| clsx | Composition conditionnelle des noms de classes |
-| Radix UI | Primitives UI accessibles |
-| Storybook | Développement isolé et documentation des composants |
-| Vite | Outil de développement et de compilation de Storybook |
-| axe-core | Vérifications automatisées de l'accessibilité |
-| Vitest | Tests automatisés des composants |
-| Coverage V8 | Couverture du code JavaScript et TypeScript |
-| Playwright | Tests dans un navigateur |
-| ESLint | Analyse statique du JavaScript et du TypeScript |
-| Stylelint | Analyse statique du CSS et du SCSS |
-| Prettier | Formatage du code |
-| EditorConfig | Harmonisation des paramètres des éditeurs |
-| concurrently | Exécution simultanée des serveurs de développement |
+| Technologie  | Rôle                                                  |
+| ------------ | ----------------------------------------------------- |
+| Next.js      | Framework React et architecture de l'application      |
+| TypeScript   | Typage statique                                       |
+| Sass         | Prétraitement CSS                                     |
+| CSS Modules  | Styles propres à chaque composant                     |
+| clsx         | Composition conditionnelle des noms de classes        |
+| Radix UI     | Primitives UI accessibles                             |
+| Storybook    | Développement isolé et documentation des composants   |
+| Vite         | Outil de développement et de compilation de Storybook |
+| axe-core     | Vérifications automatisées de l'accessibilité         |
+| Vitest       | Tests automatisés des composants                      |
+| Coverage V8  | Couverture du code JavaScript et TypeScript           |
+| Playwright   | Tests dans un navigateur                              |
+| ESLint       | Analyse statique du JavaScript et du TypeScript       |
+| Stylelint    | Analyse statique du CSS et du SCSS                    |
+| Prettier     | Formatage du code                                     |
+| EditorConfig | Harmonisation des paramètres des éditeurs             |
+| concurrently | Exécution simultanée des serveurs de développement    |
 
 ## Prise en main
 
@@ -250,9 +250,9 @@ npm run dev:all
 
 Cette commande lance simultanément Next.js et Storybook à l'aide de concurrently.
 
-| Service | URL par défaut |
-| --- | --- |
-| Next.js | http://localhost:3000 |
+| Service   | URL par défaut        |
+| --------- | --------------------- |
+| Next.js   | http://localhost:3000 |
 | Storybook | http://localhost:6006 |
 
 Appuyer sur `Ctrl + C` pour arrêter les deux serveurs.
@@ -346,12 +346,12 @@ Les stories Storybook importent les véritables composants de l'application. Les
 
 Les fondations stylistiques partagées se trouvent dans `src/styles/`.
 
-| Fichier | Rôle |
-| --- | --- |
-| `_tokens.scss` | Couleurs, typographie, espacements, rayons de bordure et tokens d'accessibilité |
-| `_breakpoints.scss` | Points de rupture responsives et mixins de media queries |
-| `_mixins.scss` | Utilitaires de styles réutilisables |
-| `_accessibility.scss` | Styles liés aux préférences d'accessibilité |
+| Fichier               | Rôle                                                                            |
+| --------------------- | ------------------------------------------------------------------------------- |
+| `_tokens.scss`        | Couleurs, typographie, espacements, rayons de bordure et tokens d'accessibilité |
+| `_breakpoints.scss`   | Points de rupture responsives et mixins de media queries                        |
+| `_mixins.scss`        | Utilitaires de styles réutilisables                                             |
+| `_accessibility.scss` | Styles liés aux préférences d'accessibilité                                     |
 
 Les styles globaux sont définis dans `src/app/globals.scss` et partagés entre Next.js et Storybook.
 
@@ -382,12 +382,12 @@ Les design tokens actuels sont provisoires et seront affinés en fonction de l'i
 
 L'addon Vitest de Storybook exécute les stories en tant que tests de composants dans un véritable navigateur Chromium via Playwright. Les stories sont vérifiées pour détecter les erreurs de rendu et leurs fonctions `play` sont exécutées lorsqu'elles sont définies.
 
-| Fichier | Rôle |
-| --- | --- |
-| `vitest.config.mts` | Définit le projet de tests `storybook`, le plugin Storybook et le fournisseur Chromium headless |
-| `.storybook/main.ts` | Enregistre les addons Storybook et découvre les stories |
-| `.storybook/preview.tsx` | Fournit les styles partagés, les décorateurs et les paramètres d'accessibilité |
-| `*.stories.tsx` | Définit les scénarios des composants et les assertions d'interaction |
+| Fichier                  | Rôle                                                                                            |
+| ------------------------ | ----------------------------------------------------------------------------------------------- |
+| `vitest.config.mts`      | Définit le projet de tests `storybook`, le plugin Storybook et le fournisseur Chromium headless |
+| `.storybook/main.ts`     | Enregistre les addons Storybook et découvre les stories                                         |
+| `.storybook/preview.tsx` | Fournit les styles partagés, les décorateurs et les paramètres d'accessibilité                  |
+| `*.stories.tsx`          | Définit les scénarios des composants et les assertions d'interaction                            |
 
 L'extension `.mts` identifie explicitement la configuration Vitest comme un module ES. Storybook 11 applique les annotations du projet via son intégration Vitest ; aucun fichier `vitest.setup.ts` distinct n'est nécessaire uniquement pour enregistrer ces annotations.
 
@@ -480,38 +480,38 @@ Tous les composants doivent rester accessibles avec leurs paramètres par défau
 
 ## Commandes disponibles
 
-| Commande | Description |
-| --- | --- |
-| `npm run dev` | Lancer le serveur de développement Next.js |
-| `npm run storybook` | Lancer le serveur de développement Storybook |
-| `npm run dev:all` | Lancer Next.js et Storybook simultanément |
-| `npm run build` | Générer la compilation de production Next.js |
-| `npm run start` | Lancer le serveur de production Next.js après compilation |
-| `npm run build-storybook` | Générer la version statique de Storybook |
-| `npm run test:storybook` | Exécuter les tests de composants Storybook et les tests d'accessibilité configurés |
-| `npm run test:storybook -- --coverage` | Exécuter les tests Storybook et générer la couverture de code |
-| `npx vitest --project=storybook` | Exécuter les tests Storybook en mode watch |
-| `npm run lint` | Vérifier le JavaScript et le TypeScript |
-| `npm run lint:fix` | Corriger les problèmes pris en charge par ESLint |
-| `npm run lint:css` | Vérifier le CSS et le SCSS |
-| `npm run lint:css:fix` | Corriger les problèmes pris en charge par Stylelint |
-| `npm run format` | Formater les fichiers du projet |
-| `npm run format:check` | Vérifier le formatage |
-| `npm run typecheck` | Générer et vérifier les types TypeScript |
-| `npm run check` | Exécuter toutes les vérifications de qualité du code et la compilation de production Next.js |
+| Commande                               | Description                                                                                  |
+| -------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `npm run dev`                          | Lancer le serveur de développement Next.js                                                   |
+| `npm run storybook`                    | Lancer le serveur de développement Storybook                                                 |
+| `npm run dev:all`                      | Lancer Next.js et Storybook simultanément                                                    |
+| `npm run build`                        | Générer la compilation de production Next.js                                                 |
+| `npm run start`                        | Lancer le serveur de production Next.js après compilation                                    |
+| `npm run build-storybook`              | Générer la version statique de Storybook                                                     |
+| `npm run test:storybook`               | Exécuter les tests de composants Storybook et les tests d'accessibilité configurés           |
+| `npm run test:storybook -- --coverage` | Exécuter les tests Storybook et générer la couverture de code                                |
+| `npx vitest --project=storybook`       | Exécuter les tests Storybook en mode watch                                                   |
+| `npm run lint`                         | Vérifier le JavaScript et le TypeScript                                                      |
+| `npm run lint:fix`                     | Corriger les problèmes pris en charge par ESLint                                             |
+| `npm run lint:css`                     | Vérifier le CSS et le SCSS                                                                   |
+| `npm run lint:css:fix`                 | Corriger les problèmes pris en charge par Stylelint                                          |
+| `npm run format`                       | Formater les fichiers du projet                                                              |
+| `npm run format:check`                 | Vérifier le formatage                                                                        |
+| `npm run typecheck`                    | Générer et vérifier les types TypeScript                                                     |
+| `npm run check`                        | Exécuter toutes les vérifications de qualité du code et la compilation de production Next.js |
 
 ## Fichiers générés
 
 Next.js et Storybook sont compilés indépendamment.
 
-| Répertoire | Rôle |
-| --- | --- |
-| `.next/` | Résultat de la compilation Next.js |
-| `storybook-static/` | Version statique de Storybook |
-| `out/` | Export statique Next.js, s'il est activé à l'avenir |
-| `coverage/` | Rapports de couverture de code générés |
-| `playwright-report/` | Rapports Playwright générés |
-| `test-results/` | Résultats générés des tests dans le navigateur |
+| Répertoire           | Rôle                                                |
+| -------------------- | --------------------------------------------------- |
+| `.next/`             | Résultat de la compilation Next.js                  |
+| `storybook-static/`  | Version statique de Storybook                       |
+| `out/`               | Export statique Next.js, s'il est activé à l'avenir |
+| `coverage/`          | Rapports de couverture de code générés              |
+| `playwright-report/` | Rapports Playwright générés                         |
+| `test-results/`      | Résultats générés des tests dans le navigateur      |
 
 Les fichiers générés par la compilation et les rapports de tests ne doivent pas être enregistrés dans Git.
 
