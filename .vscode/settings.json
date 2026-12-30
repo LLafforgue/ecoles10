@@ -10,5 +10,16 @@
   "js/ts.tsdk.path": "node_modules/typescript/lib",
   "js/ts.tsdk.promptToUseWorkspaceVersion": true,
   "files.trimTrailingWhitespace": true,
-  "files.insertFinalNewline": true
+  "files.insertFinalNewline": true,
+  "editor.hover.enabled": "on",
+  "editor.hover.delay": 300,
+
+  "css.hover.documentation": true,
+  "css.hover.references": true,
+
+  "scss.hover.documentation": true,
+  "scss.hover.references": true,
+
+  "css.validate": true,
+  "scss.validate": true
 }

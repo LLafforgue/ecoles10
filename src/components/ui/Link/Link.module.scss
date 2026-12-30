@@ -1,0 +1,62 @@
+@use "../../../styles/mixins" as mixins;
+
+.link {
+  @include mixins.focus-ring;
+
+  font: inherit;
+  font-weight: var(--link-font-weight, 400);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 0.08em;
+  cursor: pointer;
+  transition: color 75ms ease;
+}
+
+// variants
+.primary {
+  color: var(--color-primary);
+
+  &:hover,
+  &:focus-visible {
+    color: var(--color-primary-hover);
+  }
+
+  &:active {
+    color: var(--color-primary-active);
+  }
+}
+
+.secondary {
+  color: var(--color-secondary);
+
+  &:hover,
+  &:focus-visible {
+    color: var(--color-secondary-hover);
+  }
+
+  &:active {
+    color: var(--color-secondary-active);
+  }
+}
+
+// underline
+.underline-always {
+  text-decoration-line: underline;
+}
+
+.underline-hover {
+  text-decoration-line: none;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration-line: underline;
+  }
+}
+
+.underline-none {
+  text-decoration-line: none;
+}
+
+// bold
+.bold {
+  --link-font-weight: calc(var(--text-font-weight, 400) + 100);
+}

@@ -1,0 +1,14 @@
+@use "sass:math";
+
+// Fonction pour calculer le changement de taille de maniere fluide
+// Comprend taille minimale, maximale et rangee min/max de tailles ecran pour la fluiditee
+@function fluid($min, $max, $min-viewport: 320px, $max-viewport: 1440px, $root: 16px) {
+  $slope: math.div($max - $min, $max-viewport - $min-viewport);
+  $intercept: $min - $slope * $min-viewport;
+
+  @return clamp(
+    math.div($min, $root) * 1rem,
+    math.div($intercept, $root) * 1rem + $slope * 100vw,
+    math.div($max, $root) * 1rem
+  );
+}

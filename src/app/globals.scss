@@ -1,5 +1,6 @@
 @use "../styles/tokens";
 @use "../styles/accessibility";
+@use "../styles/breakpoints" as breakpoints;
 
 *,
 *::before,
@@ -21,7 +22,7 @@ svg {
 }
 
 html {
-  min-height: 100%;
+  // min-height: 100%;
   font-size: calc(100% * var(--font-scale));
   color-scheme: light;
   scroll-behavior: var(--scroll-behavior);
@@ -32,7 +33,7 @@ html[data-contrast="high"] {
 }
 
 body {
-  min-height: 100vh;
+  min-height: 300vh;
   margin: 0;
   font-family: var(--font-family);
   line-height: var(--line-height);
@@ -61,4 +62,11 @@ a {
 ::selection {
   background-color: var(--color-primary);
   color: var(--color-on-primary);
+}
+
+// Prevent mobile scroll when menu open
+@include breakpoints.down(md) {
+  body:has(header[data-menu-open="true"]) {
+    overflow: hidden;
+  }
 }

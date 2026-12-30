@@ -1,0 +1,14 @@
+@use "../../../styles/mixins" as mixins;
+
+.logo {
+  @include mixins.focus-ring;
+
+  position: relative;
+  display: block;
+  width: auto;
+  height: 100%;
+}
+
+.image {
+  object-fit: contain;
+}

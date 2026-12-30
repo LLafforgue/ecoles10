@@ -67,6 +67,10 @@
       background-color: var(--color-secondary-active);
     }
   }
+
+  &:disabled {
+    color: var(--color-text-muted);
+  }
 }
 
 // Sizes
