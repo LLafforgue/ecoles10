@@ -73,10 +73,28 @@
   }
 }
 
+.ghost {
+  color: var(--color-neutral-500);
+  background-color: transparent;
+  border-color: transparent;
+
+  &:not(:disabled) {
+    &:hover,
+    &:focus-visible {
+      background-color: var(--color-secondary-hover);
+    }
+  }
+
+  &:disabled {
+    color: var(--color-text-muted);
+  }
+}
+
 // Sizes
 .sm {
   --button-py: var(--space-xs);
   --button-px: var(--space-sm);
+  --button-icon-size: 2.75rem;
 
   font-size: 0.875rem;
 }
@@ -84,6 +102,7 @@
 .md {
   --button-py: var(--space-sm);
   --button-px: var(--space-md);
+  --button-icon-size: 3rem;
 
   font-size: 1rem;
 }
@@ -91,6 +110,7 @@
 .lg {
   --button-py: var(--space-md);
   --button-px: var(--space-lg);
+  --button-icon-size: 3.5rem;
 
   font-size: 1.125rem;
 }
@@ -98,6 +118,14 @@
 // Modifiers
 .full-width {
   width: 100%;
+}
+
+.icon-only {
+  flex-shrink: 0;
+  width: max(var(--button-icon-size), var(--target-size, 2.75rem));
+  height: max(var(--button-icon-size), var(--target-size, 2.75rem));
+  padding: 0;
+  border-radius: 4px;
 }
 
 .gradient {

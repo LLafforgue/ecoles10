@@ -1,12 +1,13 @@
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentPropsWithRef } from "react";
 import clsx from "clsx";
 import styles from "./Button.module.scss";
 
-export type ButtonProps = ComponentPropsWithoutRef<"button"> & {
-  variant?: "primary" | "secondary";
+export type ButtonProps = ComponentPropsWithRef<"button"> & {
+  variant?: "primary" | "secondary" | "ghost";
   size?: "sm" | "md" | "lg";
   fullWidth?: boolean;
   gradient?: boolean;
+  iconOnly?: boolean;
 };
 
 export function Button({
@@ -14,6 +15,7 @@ export function Button({
   size = "md",
   fullWidth = false,
   gradient = false,
+  iconOnly = false,
   className,
   type = "button",
   children,
@@ -27,8 +29,9 @@ export function Button({
         styles.button,
         styles[variant],
         styles[size],
-        fullWidth && styles["full-width"],
+        fullWidth && !iconOnly && styles["full-width"],
         gradient && variant == "primary" && styles.gradient,
+        iconOnly && styles["icon-only"],
         className,
       )}
     >

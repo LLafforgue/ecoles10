@@ -1,0 +1,43 @@
+@use "../../../styles/breakpoints" as breakpoints;
+@use "../../../styles/functions" as functions;
+
+.toggle {
+  --accessibility-icon-size: #{functions.fluid(28px, 36px)};
+  --accessibility-toggle-size: max(2.75rem, var(--target-size, 2.75rem));
+
+  flex-shrink: 0;
+  width: var(--accessibility-toggle-size);
+  min-height: var(--accessibility-toggle-size);
+  padding: 0;
+  border-radius: 4px;
+
+  // &:active:not(:disabled) {
+  //   transform: none;
+  // }
+
+  // Tablet
+  @include breakpoints.up(md) {
+    width: auto;
+    flex-direction: row;
+    gap: var(--space-xs);
+    padding-inline: var(--space-sm);
+  }
+
+  // Desktop
+  @include breakpoints.up(lg) {
+    flex-direction: column;
+    padding-block: var(--space-xs);
+  }
+}
+
+.text {
+  display: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+
+  @include breakpoints.up(md) {
+    display: block;
+    color: var(--color-primary);
+  }
+}

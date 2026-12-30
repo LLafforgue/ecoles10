@@ -7,6 +7,9 @@ import clsx from "clsx";
 import { Logo } from "../../ui/Logo/Logo";
 import { Link } from "../../ui/Link/Link";
 import { NavLink } from "../../ui/NavLink/NavLink";
+import { ButtonIcon } from "../../ui/ButtonIcon/ButtonIcon";
+import { BurgerIcon } from "../../ui/BurgerIcon/BurgerIcon";
+import { AccessibilityToggle } from "../../accessibility/AccessibilityToggle/AccessibilityToggle";
 import styles from "./Navbar.module.scss";
 
 export type NavbarItem = {
@@ -123,22 +126,6 @@ export function Navbar({ links = navLinks, cta = navCta, className }: NavbarProp
           />
         </div>
 
-        <button
-          ref={toggleRef}
-          type="button"
-          className={styles["menu-toggle"]}
-          aria-label={isOpen ? "Fermer le menu" : "Ouvrir le menu"}
-          aria-expanded={isOpen}
-          aria-controls={navId}
-          onClick={toggleMenu}
-        >
-          <span className={clsx(styles.burger, isOpen && styles["burger-open"])} aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </span>
-        </button>
-
         <nav
           id={navId}
           aria-label="Navigation principale"
@@ -163,6 +150,21 @@ export function Navbar({ links = navLinks, cta = navCta, className }: NavbarProp
             </Link>
           )}
         </nav>
+
+        <div className={styles.actions}>
+          <AccessibilityToggle />
+
+          <ButtonIcon
+            ref={toggleRef}
+            className={styles["menu-toggle"]}
+            aria-label={isOpen ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-expanded={isOpen}
+            aria-controls={navId}
+            onClick={toggleMenu}
+          >
+            <BurgerIcon isOpen={isOpen} />
+          </ButtonIcon>
+        </div>
       </div>
     </header>
   );
