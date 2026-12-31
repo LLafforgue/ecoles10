@@ -66,7 +66,7 @@ Un projet Next.js utilisant TypeScript, Sass, CSS Modules, clsx et Radix UI, ave
 ### Prérequis
 
 - [Node.js](https://nodejs.org/) : 22.22.2+ (22.x) ou 24.15.0+ (24.x).
-- npm : version 11.18.0 ou ultérieure.
+- npm : version 11.18.0 ou ultérieure pour allowScripts, sinon pas d'obligations.
 - [Git](https://git-scm.com/).
 - [Visual Studio Code](https://code.visualstudio.com/) (recommandé).
 
